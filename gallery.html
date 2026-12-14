@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Fish Point Café & Lounge</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 12px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .logo h2 {
+            color: #168044;
+            font-size: 19px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #168044;
+        }
+
+        .menu-btn {
+            display: none;
+            background: #168044;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            font-size: 22px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .page-banner {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+            url("images/lounge-interior.jpeg") center/cover no-repeat;
+            min-height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .page-banner h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .page-banner p {
+            font-size: 17px;
+        }
+
+        .gallery-section {
+            padding: 60px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            color: #168044;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #666;
+        }
+
+        .category {
+            margin-bottom: 50px;
+        }
+
+        .category h3 {
+            color: #168044;
+            font-size: 23px;
+            margin-bottom: 20px;
+            border-left: 5px solid #d92727;
+            padding-left: 12px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .gallery-item {
+            background: #f7f7f7;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 230px;
+            object-fit: contain;
+            background: #f1f1f1;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 13px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Image viewer */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.93);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 15px;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 38px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            font-size: 30px;
+            padding: 10px 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .lightbox-prev {
+            left: 15px;
+        }
+
+        .lightbox-next {
+            right: 15px;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            text-align: center;
+            width: 100%;
+        }
+
+        .gallery-cta {
+            background: #168044;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .gallery-cta h2 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .gallery-cta a {
+            display: inline-block;
+            margin-top: 18px;
+            background: #d92727;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #202020;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 90;
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 10px 5%;
+            }
+
+            .logo img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .logo h2 {
+                font-size: 15px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 8px rgba(0,0,0,0.1);
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 15px;
+                padding: 5px;
+            }
+
+            .page-banner {
+                min-height: 220px;
+            }
+
+            .page-banner h1 {
+                font-size: 32px;
+            }
+
+            .gallery-section {
+                padding: 40px 5%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .gallery-item img {
+                height: 230px;
+            }
+
+            .lightbox img {
+                max-width: 95%;
+            }
+
+            .lightbox-prev {
+                left: 5px;
+            }
+
+            .lightbox-next {
+                right: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="images/fish-point-logo.jpeg" alt="Fish Point Café Logo">
+        <h2>Fish Point Café & Lounge</h2>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservations.html">Reservations</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="page-banner">
+    <div>
+        <h1>Our Gallery</h1>
+        <p>Discover the food, drinks and atmosphere at Fish Point Café & Lounge.</p>
+    </div>
+</section>
+
+<section class="gallery-section">
+
+    <div class="section-heading">
+        <h2>A Glimpse of Fish Point</h2>
+        <p>Explore some of the experiences and offerings at our café.</p>
+    </div>
+
+    <!-- FOOD GALLERY -->
+
+    <div class="category">
+        <h3>Food & Meals</h3>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="images/breakfast.jpeg" alt="Breakfast">
+                <div class="gallery-caption">Breakfast</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/grilled-fish.jpeg" alt="Grilled Fish">
+                <div class="gallery-caption">Grilled Fish</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/fried-fish.jpeg" alt="Fried Fish">
+                <div class="gallery-caption">Fried Fish</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/fish-and-wedges.jpeg" alt="Fish and Wedges">
+                <div class="gallery-caption">Fish & Wedges</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/rice-meal.jpeg" alt="Rice Meal">
+                <div class="gallery-caption">Rice Meal</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/pizza.jpeg" alt="Pizza">
+                <div class="gallery-caption">Pizza</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/food-selection.jpeg" alt="Food Selection">
+                <div class="gallery-caption">Food Selection</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DRINKS GALLERY -->
+
+    <div class="category">
+        <h3>Coffee & Drinks</h3>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="images/coffee.jpg" alt="Coffee">
+                <div class="gallery-caption">Coffee</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/coffee-selection.jpg" alt="Coffee Selection">
+                <div class="gallery-caption">Coffee Selection</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/mocktail-selection.jpg" alt="Mocktail Selection">
+                <div class="gallery-caption">Mocktail Selection</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/red-mocktail.jpg" alt="Red Mocktail">
+                <div class="gallery-caption">Red Mocktail</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/blue-mocktail.jpg" alt="Blue Mocktail">
+                <div class="gallery-caption">Blue Mocktail</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/coffee-and-chill.jpeg" alt="Coffee and Chill">
+                <div class="gallery-caption">Coffee & Chill</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RESTAURANT GALLERY -->
+
+    <div class="category">
+        <h3>Our Restaurant & Environment</h3>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="images/restaurant-exterior.jpeg" alt="Restaurant Exterior">
+                <div class="gallery-caption">Restaurant Exterior</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/restaurant-entrance.jpeg" alt="Restaurant Entrance">
+                <div class="gallery-caption">Our Entrance</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/restaurant-seating.jpeg" alt="Restaurant Seating">
+                <div class="gallery-caption">Restaurant Seating</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/lounge-interior.jpeg" alt="Lounge Interior">
+                <div class="gallery-caption">Lounge Interior</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/lounge-seating.jpeg" alt="Lounge Seating">
+                <div class="gallery-caption">Lounge Seating</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/parking-space.jpeg" alt="Parking Space">
+                <div class="gallery-caption">Parking Space</div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<section class="gallery-cta">
+    <h2>Experience Fish Point Café & Lounge</h2>
+    <p>Join us for coffee, breakfast, lunch, dinner and more.</p>
+    <a href="reservations.html">Make a Reservation</a>
+</section>
+
+<footer>
+    <p><strong>Fish Point Café & Lounge</strong></p>
+    <p>Coffee | Breakfast | Lunch | Dinner</p>
+    <p>Kiwatule Road, Opposite Wazalendo SACCO</p>
+    <p>Call us: 0753 643 576</p>
+    <p>&copy; 2026 Fish Point Café & Lounge. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/256753643576"
+   target="_blank">
+   WhatsApp Us
+</a>
+
+<!-- IMAGE VIEWER -->
+
+<div class="lightbox" id="lightbox">
+
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+
+    <button class="lightbox-prev" onclick="changeImage(-1)">❮</button>
+
+    <img id="lightbox-image" src="" alt="Gallery Image">
+
+    <button class="lightbox-next" onclick="changeImage(1)">❯</button>
+
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+
+</div>
+
+<script>
+
+    function toggleMenu() {
+        document.getElementById("navigation").classList.toggle("show");
+    }
+
+    const galleryItems = document.querySelectorAll(".gallery-item");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+
+    let currentImage = 0;
+
+    const images = [];
+
+    galleryItems.forEach((item, index) => {
+        const img = item.querySelector("img");
+        const caption = item.querySelector(".gallery-caption");
+
+        images.push({
+            src: img.src,
+            caption: caption.textContent
+        });
+
+        item.addEventListener("click", () => {
+            currentImage = index;
+            openLightbox();
+        });
+    });
+
+    function openLightbox() {
+        lightbox.style.display = "flex";
+        showImage();
+    }
+
+    function closeLightbox() {
+        lightbox.style.display = "none";
+    }
+
+    function showImage() {
+        lightboxImage.src = images[currentImage].src;
+        lightboxCaption.textContent = images[currentImage].caption;
+    }
+
+    function changeImage(direction) {
+        currentImage += direction;
+
+        if (currentImage >= images.length) {
+            currentImage = 0;
+        }
+
+        if (currentImage < 0) {
+            currentImage = images.length - 1;
+        }
+
+        showImage();
+    }
+
+    document.addEventListener("keydown", function(event) {
+        if (lightbox.style.display === "flex") {
+            if (event.key === "Escape") closeLightbox();
+            if (event.key === "ArrowRight") changeImage(1);
+            if (event.key === "ArrowLeft") changeImage(-1);
+        }
+    });
+
+    lightbox.addEventListener("click", function(event) {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+</script>
+
+</body>
+</html>

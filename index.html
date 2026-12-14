@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Welcome to Fish Point Café & Lounge. Enjoy coffee, breakfast, lunch, dinner and events at Kiwatule Road, opposite Wazalendo SACCO.">
+
+    <title>Fish Point Café & Lounge | Home</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        :root {
+            --green: #16834a;
+            --dark-green: #086238;
+            --red: #e52b32;
+            --light: #f7faf7;
+            --dark: #202820;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            width: 100%;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 75px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green);
+        }
+
+        .nav-contact {
+            background: var(--green);
+            color: white !important;
+            padding: 11px 19px;
+            border-radius: 5px;
+        }
+
+        .nav-contact:hover {
+            background: var(--dark-green);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--green);
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,0.78),
+                    rgba(0,0,0,0.35)
+                ),
+                url("images/restaurant-exterior.jpeg");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+            padding: 65px 30px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: white;
+            background: var(--red);
+            padding: 7px 15px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            border-radius: 3px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            max-width: 650px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #62d48e;
+        }
+
+        .hero p {
+            font-size: 17px;
+            max-width: 520px;
+            color: #eeeeee;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 23px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-green:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-white:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* TAGLINE */
+
+        .tagline {
+            background: var(--green);
+            color: white;
+            text-align: center;
+            padding: 17px 10px;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding: 75px 25px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: var(--red);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            color: var(--dark);
+            margin-top: 8px;
+        }
+
+        .section-heading p {
+            color: #777;
+            max-width: 600px;
+            margin: 10px auto 0;
+            font-size: 15px;
+        }
+
+        /* ABOUT PREVIEW */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 9px;
+        }
+
+        .about-text span {
+            color: var(--red);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .about-text h2 {
+            font-size: 34px;
+            color: var(--dark);
+            line-height: 1.25;
+            margin: 12px 0 18px;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 17px;
+            font-size: 15px;
+        }
+
+        /* SERVICES */
+
+        .services {
+            background: var(--light);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 8px;
+            text-align: center;
+            border-bottom: 3px solid var(--green);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+        }
+
+        .service-icon {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .service-card h3 {
+            color: var(--dark);
+            font-size: 19px;
+            margin-bottom: 9px;
+        }
+
+        .service-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* FEATURED FOOD */
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            border-radius: 9px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .food-info {
+            padding: 18px;
+        }
+
+        .food-info h3 {
+            font-size: 19px;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .food-info p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* CALL TO ACTION */
+
+        .cta {
+            background: var(--dark-green);
+            padding: 65px 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            font-size: 15px;
+            margin-bottom: 25px;
+            color: #e4eee7;
+        }
+
+        /* LOCATION */
+
+        .location-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            background: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .location-box h3 {
+            font-size: 21px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .location-box p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #17241c;
+            color: white;
+            padding: 50px 25px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            width: 100px;
+            height: 85px;
+            object-fit: contain;
+            background: white;
+            border-radius: 5px;
+            padding: 3px;
+            margin-bottom: 12px;
+        }
+
+        .footer-grid h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            color: #c6d0c8;
+            font-size: 14px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .footer-grid a:hover {
+            color: #62d48e;
+        }
+
+        .copyright {
+            max-width: 1150px;
+            margin: 35px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #3a493f;
+            text-align: center;
+            font-size: 13px;
+            color: #b5c0b8;
+        }
+
+        /* FLOATING WHATSAPP */
+
+        .whatsapp {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            background: #20bd5a;
+            color: white;
+            width: 53px;
+            height: 53px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 25px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 850px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 88px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                gap: 0;
+                padding: 10px 0 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 13px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .navbar {
+                padding: 10px 18px;
+            }
+
+            .logo img {
+                width: 67px;
+                height: 60px;
+            }
+
+            .hero {
+                min-height: 510px;
+                background-position: center;
+            }
+
+            .hero-content {
+                padding: 55px 22px;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 55px 20px;
+            }
+
+            .section-heading h2,
+            .about-text h2 {
+                font-size: 28px;
+            }
+
+            .service-grid,
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-card img {
+                height: auto;
+                max-height: 300px;
+                object-fit: contain;
+                background: #f5f5f5;
+            }
+
+            .location-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .cta h2 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <img src="images/fish-point-logo.jpeg" alt="Fish Point Café and Lounge Logo">
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="index.html" class="active">Home</a></li>
+
+                <li><a href="about.html">About</a></li>
+
+                <li><a href="menu.html">Menu</a></li>
+
+                <li><a href="reservations.html">Reservations</a></li>
+
+                <li><a href="gallery.html">Gallery</a></li>
+
+                <li><a href="contact.html" class="nav-contact">Contact Us</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">WELCOME TO FISH POINT</span>
+
+            <h1>
+                Good Food.<br>
+                Great Moments.<br>
+                <span>Better Experiences.</span>
+            </h1>
+
+            <p>
+                From your morning coffee to delicious meals and relaxing
+                evenings, discover a welcoming experience at Fish Point
+                Café & Lounge.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="menu.html" class="btn btn-green">
+                    Explore Our Menu
+                </a>
+
+                <a href="reservations.html" class="btn btn-white">
+                    Make a Reservation
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TAGLINE -->
+
+    <div class="tagline">
+        COFFEE &nbsp; | &nbsp; BREAKFAST &nbsp; | &nbsp; LUNCH &nbsp; | &nbsp; DINNER
+    </div>
+
+
+    <!-- ABOUT PREVIEW -->
+
+    <section class="section">
+
+        <div class="container about-grid">
+
+            <div class="about-image">
+
+                <img
+                    src="images/restaurant-seating.jpeg"
+                    alt="Fish Point Café restaurant seating"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="about-text">
+
+                <span>DISCOVER FISH POINT</span>
+
+                <h2>A Place to Eat, Relax and Enjoy</h2>
+
+                <p>
+                    Welcome to Fish Point Café & Lounge, a place where
+                    good food and enjoyable moments come together.
+                </p>
+
+                <p>
+                    Whether you're stopping by for breakfast, enjoying
+                    lunch, having dinner or spending time with friends,
+                    we look forward to welcoming you.
+                </p>
+
+                <a href="about.html" class="btn btn-green">
+                    Discover More
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES -->
+
+    <section class="section services">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span>WHAT WE OFFER</span>
+
+                <h2>Our Services</h2>
+
+                <p>
+                    Enjoy a variety of services designed to make your
+                    visit convenient and memorable.
+                </p>
+
+            </div>
+
+            <div class="service-grid">
+
+                <div class="service-card">
+
+                    <div class="service-icon">☕</div>
+
+                    <h3>Breakfast</h3>
+
+                    <p>Start your day with a refreshing breakfast experience.</p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon">🍽️</div>
+
+                    <h3>Lunch</h3>
+
+                    <p>Enjoy a satisfying meal in a welcoming environment.</p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon">🐟</div>
+
+                    <h3>Dinner</h3>
+
+                    <p>Make your evenings enjoyable with delicious meals.</p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon">🎉</div>
+
+                    <h3>Events</h3>
+
+                    <p>A welcoming space for events and special occasions.</p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon">🚗</div>
+
+                    <h3>Car Wash</h3>
+
+                    <p>Convenient car wash services while you enjoy your visit.</p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon">🥤</div>
+
+                    <h3>Coffee & Drinks</h3>
+
+                    <p>Take a break and enjoy our coffee and refreshing drinks.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOD PREVIEW -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span>A TASTE OF FISH POINT</span>
+
+                <h2>Something Delicious Awaits</h2>
+
+                <p>
+                    Explore a glimpse of the food and drinks available
+                    at Fish Point Café & Lounge.
+                </p>
+
+            </div>
+
+            <div class="food-grid">
+
+                <div class="food-card">
+
+                    <img
+                        src="images/grilled-fish.jpeg"
+                        alt="Grilled fish"
+                        loading="lazy"
+                    >
+
+                    <div class="food-info">
+
+                        <h3>Grilled Fish</h3>
+
+                        <p>Enjoy a delicious fish meal at Fish Point.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="food-card">
+
+                    <img
+                        src="images/breakfast.jpeg"
+                        alt="Breakfast served at Fish Point"
+                        loading="lazy"
+                    >
+
+                    <div class="food-info">
+
+                        <h3>Breakfast</h3>
+
+                        <p>Make your mornings more enjoyable.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="food-card">
+
+                    <img
+                        src="images/mocktail-selection.jpg"
+                        alt="Refreshing mocktail selection"
+                        loading="lazy"
+                    >
+
+                    <div class="food-info">
+
+                        <h3>Refreshing Mocktails</h3>
+
+                        <p>Enjoy refreshing drinks in a relaxing atmosphere.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <div class="container">
+
+            <h2>Your Next Great Experience Starts Here</h2>
+
+            <p>
+                Visit Fish Point Café & Lounge or get in touch with us today.
+            </p>
+
+            <a href="tel:0753643576" class="btn btn-white">
+                Call Us: 0753643576
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOCATION -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="location-box">
+
+                <div>
+
+                    <h3>Find Us at Fish Point Café & Lounge</h3>
+
+                    <p>
+                        Kiwatule Road, opposite Wazalendo SACCO.
+                    </p>
+
+                    <p>
+                        Phone: 0753643576
+                    </p>
+
+                </div>
+
+                <a href="tel:0753643576" class="btn btn-green">
+                    Call Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-logo">
+
+                <img
+                    src="images/fish-point-logo.jpeg"
+                    alt="Fish Point Café Logo"
+                    loading="lazy"
+                >
+
+                <p>
+                    Coffee | Breakfast | Lunch | Dinner
+                </p>
+
+                <p>
+                    Good Food. Great Moments. Better Experiences.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About Us</a>
+
+                <a href="menu.html">Our Menu</a>
+
+                <a href="reservations.html">Reservations</a>
+
+                <a href="gallery.html">Gallery</a>
+
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+
+            <div>
+
+                <h3>Contact Information</h3>
+
+                <p>0753643576</p>
+
+                <p>Kiwatule Road</p>
+
+                <p>Opposite Wazalendo SACCO</p>
+
+                <a href="tel:0753643576">Call Fish Point</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            &copy; <span id="year"></span> Fish Point Café & Lounge.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- WHATSAPP BUTTON -->
+
+    <a
+        href="https://wa.me/256753643576"
+        class="whatsapp"
+        target="_blank"
+        rel="noopener"
+        aria-label="Chat with Fish Point on WhatsApp"
+        title="Chat with us on WhatsApp"
+    >
+        ☎
+    </a>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function() {
+
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+
+        });
+
+
+        // Close mobile menu after selecting a page
+
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.innerHTML = "☰";
+
+            });
+
+        });
+
+
+        // Automatic copyright year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>

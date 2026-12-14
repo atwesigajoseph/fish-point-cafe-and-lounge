@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Make a reservation enquiry at Fish Point Café & Lounge, Kiwatule Road.">
+
+    <title>Reservations | Fish Point Café & Lounge</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        :root {
+            --green: #16834a;
+            --dark-green: #086238;
+            --red: #e52b32;
+            --light: #f7faf7;
+            --dark: #202820;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            width: 75px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green);
+        }
+
+        .nav-contact {
+            background: var(--green);
+            color: white !important;
+            padding: 11px 19px;
+            border-radius: 5px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--green);
+            cursor: pointer;
+        }
+
+        /* PAGE BANNER */
+
+        .page-banner {
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url("images/lounge-interior.jpeg");
+
+            background-size: cover;
+            background-position: center;
+
+            min-height: 270px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            color: white;
+            padding: 35px 20px;
+        }
+
+        .page-banner h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .page-banner span {
+            color: #62d48e;
+        }
+
+        /* GENERAL */
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 65px 25px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading span {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .heading h2 {
+            color: var(--dark);
+            font-size: 32px;
+            margin-top: 8px;
+        }
+
+        .heading p {
+            max-width: 650px;
+            margin: 10px auto;
+            color: #777;
+            font-size: 15px;
+        }
+
+        /* RESERVATION LAYOUT */
+
+        .reservation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* INFORMATION PANEL */
+
+        .reservation-info {
+            background: var(--dark-green);
+            color: white;
+            padding: 35px;
+            border-radius: 9px;
+        }
+
+        .reservation-info h2 {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .reservation-info > p {
+            color: #e4eee7;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+        }
+
+        .info-item h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            font-size: 14px;
+            color: #e4eee7;
+        }
+
+        .info-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .info-item a:hover {
+            color: #62d48e;
+        }
+
+        .info-note {
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 20px;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #e4eee7;
+        }
+
+        /* FORM */
+
+        .reservation-form {
+            background: white;
+            padding: 35px;
+            border-radius: 9px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        }
+
+        .reservation-form h2 {
+            color: var(--dark);
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .reservation-form > p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dddddd;
+            border-radius: 5px;
+            outline: none;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--green);
+        }
+
+        .form-group textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: var(--green);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark-green);
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            margin-top: 15px;
+        }
+
+        /* ADDITIONAL INFORMATION */
+
+        .booking-note {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        .booking-note h3 {
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .booking-note p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: var(--dark-green);
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #e4eee7;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 23px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--dark-green);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #17241c;
+            color: white;
+            padding: 50px 25px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            width: 100px;
+            height: 85px;
+            object-fit: contain;
+            background: white;
+            padding: 3px;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+        .footer-grid h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            display: block;
+            color: #c6d0c8;
+            font-size: 14px;
+            text-decoration: none;
+            margin-bottom: 9px;
+        }
+
+        .footer-grid a:hover {
+            color: #62d48e;
+        }
+
+        .copyright {
+            max-width: 1150px;
+            margin: 35px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #3a493f;
+            text-align: center;
+            font-size: 13px;
+            color: #b5c0b8;
+        }
+
+        /* WHATSAPP */
+
+        .whatsapp {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 53px;
+            height: 53px;
+            border-radius: 50%;
+            background: #20bd5a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            z-index: 999;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 88px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                gap: 0;
+                padding: 10px 0;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 13px;
+            }
+
+            .reservation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media(max-width: 550px) {
+
+            .page-banner {
+                min-height: 220px;
+            }
+
+            .page-banner h1 {
+                font-size: 34px;
+            }
+
+            .section {
+                padding: 45px 18px;
+            }
+
+            .heading h2 {
+                font-size: 27px;
+            }
+
+            .reservation-form,
+            .reservation-info {
+                padding: 23px 18px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .cta h2 {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <img src="images/fish-point-logo.jpeg"
+                     alt="Fish Point Café Logo">
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="about.html">About</a></li>
+
+                <li><a href="menu.html">Menu</a></li>
+
+                <li><a href="reservations.html" class="active">Reservations</a></li>
+
+                <li><a href="gallery.html">Gallery</a></li>
+
+                <li><a href="contact.html" class="nav-contact">Contact Us</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- PAGE BANNER -->
+
+    <section class="page-banner">
+
+        <div>
+
+            <h1>Make a <span>Reservation</span></h1>
+
+            <p>Plan your visit to Fish Point Café & Lounge.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESERVATION SECTION -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="heading">
+
+                <span>WE LOOK FORWARD TO WELCOMING YOU</span>
+
+                <h2>Reserve Your Experience</h2>
+
+                <p>
+                    Planning a visit, dinner or special gathering?
+                    Send us your reservation enquiry.
+                </p>
+
+            </div>
+
+
+            <div class="reservation-grid">
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="reservation-info">
+
+                    <h2>Reservation Information</h2>
+
+                    <p>
+                        Get in touch with Fish Point Café & Lounge
+                        to enquire about your preferred reservation.
+                    </p>
+
+
+                    <div class="info-item">
+
+                        <h3>📍 Our Location</h3>
+
+                        <p>
+                            Kiwatule Road,<br>
+                            Opposite Wazalendo SACCO.
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <h3>📞 Phone</h3>
+
+                        <p>
+                            <a href="tel:0753643576">
+                                0753643576
+                            </a>
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <h3>💬 WhatsApp</h3>
+
+                        <p>
+                            <a href="https://wa.me/256753643576"
+                               target="_blank"
+                               rel="noopener">
+                                Chat with Fish Point
+                            </a>
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <h3>🍽️ Reservations</h3>
+
+                        <p>
+                            Send your preferred date, time
+                            and number of guests.
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-note">
+
+                        Please wait for confirmation from
+                        Fish Point before treating your
+                        reservation as confirmed.
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESERVATION FORM -->
+
+                <div class="reservation-form">
+
+                    <h2>Reservation Enquiry</h2>
+
+                    <p>
+                        Complete the details below to send
+                        your enquiry through WhatsApp.
+                    </p>
+
+
+                    <form id="reservationForm">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="name">Full Name *</label>
+
+                                <input type="text"
+                                       id="name"
+                                       placeholder="Enter your name"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="phone">Phone Number *</label>
+
+                                <input type="tel"
+                                       id="phone"
+                                       placeholder="Your phone number"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="date">Preferred Date *</label>
+
+                                <input type="date"
+                                       id="date"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="time">Preferred Time *</label>
+
+                                <input type="time"
+                                       id="time"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="guests">Number of Guests *</label>
+
+                                <select id="guests" required>
+
+                                    <option value="">Select guests</option>
+
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                    <option>6</option>
+                                    <option>7</option>
+                                    <option>8</option>
+                                    <option>9</option>
+                                    <option>10</option>
+                                    <option>More than 10</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="occasion">Type of Visit</label>
+
+                                <select id="occasion">
+
+                                    <option value="General Visit">
+                                        General Visit
+                                    </option>
+
+                                    <option value="Breakfast">
+                                        Breakfast
+                                    </option>
+
+                                    <option value="Lunch">
+                                        Lunch
+                                    </option>
+
+                                    <option value="Dinner">
+                                        Dinner
+                                    </option>
+
+                                    <option value="Birthday">
+                                        Birthday
+                                    </option>
+
+                                    <option value="Special Event">
+                                        Special Event
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="message">
+                                Additional Information
+                            </label>
+
+                            <textarea id="message"
+                                      placeholder="Any additional requests or information?"></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="submit-btn">
+
+                            Send Reservation Enquiry via WhatsApp
+
+                        </button>
+
+
+                        <p class="form-note">
+
+                            Your WhatsApp application will open
+                            with your reservation details.
+
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING NOTICE -->
+
+            <div class="booking-note">
+
+                <h3>Important Reservation Information</h3>
+
+                <p>
+                    Submitting an enquiry does not automatically
+                    confirm a reservation. Fish Point will need
+                    to respond and confirm availability.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="cta">
+
+        <div class="container">
+
+            <h2>We Can't Wait to Welcome You!</h2>
+
+            <p>
+                Fish Point Café & Lounge<br>
+                Kiwatule Road, opposite Wazalendo SACCO.
+            </p>
+
+            <a href="tel:0753643576" class="btn btn-white">
+                Call Us: 0753643576
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-logo">
+
+                <img src="images/fish-point-logo.jpeg"
+                     alt="Fish Point Logo">
+
+                <p>Coffee | Breakfast | Lunch | Dinner</p>
+
+                <p>Good Food. Great Moments. Better Experiences.</p>
+
+            </div>
+
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About Us</a>
+
+                <a href="menu.html">Our Menu</a>
+
+                <a href="reservations.html">Reservations</a>
+
+                <a href="gallery.html">Gallery</a>
+
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+
+            <div>
+
+                <h3>Contact Information</h3>
+
+                <p>0753643576</p>
+
+                <p>Kiwatule Road</p>
+
+                <p>Opposite Wazalendo SACCO</p>
+
+                <a href="tel:0753643576">Call Fish Point</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            &copy; <span id="year"></span>
+            Fish Point Café & Lounge. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- WHATSAPP BUTTON -->
+
+    <a href="https://wa.me/256753643576"
+       class="whatsapp"
+       target="_blank"
+       rel="noopener"
+       aria-label="Chat with Fish Point on WhatsApp">
+
+        ☎
+
+    </a>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function() {
+
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+
+        });
+
+
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.innerHTML = "☰";
+
+            });
+
+        });
+
+
+        // SET MINIMUM RESERVATION DATE TO TODAY
+
+        const dateInput = document.getElementById("date");
+
+        const today = new Date();
+
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        dateInput.min = localDate;
+
+
+        // RESERVATION FORM
+
+        document.getElementById("reservationForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+
+            const phone = document.getElementById("phone").value.trim();
+
+            const date = document.getElementById("date").value;
+
+            const time = document.getElementById("time").value;
+
+            const guests = document.getElementById("guests").value;
+
+            const occasion = document.getElementById("occasion").value;
+
+            const message = document.getElementById("message").value.trim();
+
+
+            if (!name || !phone || !date || !time || !guests) {
+
+                alert("Please complete all required fields.");
+
+                return;
+
+            }
+
+
+            if (date < localDate) {
+
+                alert("Please select a future reservation date.");
+
+                return;
+
+            }
+
+
+            const whatsappMessage =
+
+                "Hello Fish Point Café & Lounge! I would like to make a reservation enquiry.\n\n" +
+
+                "Name: " + name + "\n" +
+
+                "Phone: " + phone + "\n" +
+
+                "Date: " + date + "\n" +
+
+                "Time: " + time + "\n" +
+
+                "Number of Guests: " + guests + "\n" +
+
+                "Type of Visit: " + occasion + "\n" +
+
+                "Additional Information: " + (message || "None") + "\n\n" +
+
+                "Kindly confirm availability. Thank you.";
+
+
+            const whatsappURL =
+
+                "https://wa.me/256753643576?text=" +
+
+                encodeURIComponent(whatsappMessage);
+
+
+            window.open(whatsappURL, "_blank");
+
+        });
+
+
+        // COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+
+</html>

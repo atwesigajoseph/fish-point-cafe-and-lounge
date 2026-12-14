@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Fish Point Café & Lounge</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 12px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .logo h2 {
+            color: #168044;
+            font-size: 19px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #168044;
+        }
+
+        .menu-btn {
+            display: none;
+            background: #168044;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            font-size: 22px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .page-banner {
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url("images/restaurant-entrance.jpeg") center/cover no-repeat;
+
+            min-height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .page-banner h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .page-banner p {
+            font-size: 17px;
+        }
+
+        .contact-section {
+            padding: 60px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            color: #168044;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #666;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: #f7f7f7;
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 4px solid #168044;
+        }
+
+        .contact-card h3 {
+            color: #168044;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            margin-bottom: 22px;
+        }
+
+        .contact-item h4 {
+            color: #d92727;
+            margin-bottom: 5px;
+        }
+
+        .contact-item p {
+            color: #555;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .call-btn {
+            background: #168044;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+        }
+
+        .map-btn {
+            background: #d92727;
+        }
+
+        .contact-btn:hover {
+            opacity: 0.85;
+        }
+
+        .location-section {
+            background: #f7f7f7;
+            padding: 45px 7%;
+            text-align: center;
+        }
+
+        .location-section h2 {
+            color: #168044;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .location-section p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .location-section a {
+            display: inline-block;
+            background: #168044;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .contact-cta {
+            background: #168044;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .contact-cta h2 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .contact-cta p {
+            margin-bottom: 15px;
+        }
+
+        .contact-cta a {
+            display: inline-block;
+            background: #d92727;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #202020;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 90;
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 10px 5%;
+            }
+
+            .logo img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .logo h2 {
+                font-size: 15px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 8px rgba(0,0,0,0.1);
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 15px;
+                padding: 5px;
+            }
+
+            .page-banner {
+                min-height: 220px;
+            }
+
+            .page-banner h1 {
+                font-size: 32px;
+            }
+
+            .contact-section {
+                padding: 40px 5%;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-card {
+                padding: 23px;
+            }
+
+            .location-section {
+                padding: 40px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <img src="images/fish-point-logo.jpeg" alt="Fish Point Café Logo">
+        <h2>Fish Point Café & Lounge</h2>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservations.html">Reservations</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+</header>
+
+
+<section class="page-banner">
+
+    <div>
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you. Get in touch with Fish Point Café & Lounge.</p>
+    </div>
+
+</section>
+
+
+<section class="contact-section">
+
+    <div class="section-heading">
+        <h2>Get In Touch</h2>
+        <p>Reach out to us or visit our location.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+
+            <h3>Contact Information</h3>
+
+            <div class="contact-item">
+                <h4>Telephone</h4>
+                <p>0753 643 576</p>
+            </div>
+
+            <div class="contact-item">
+                <h4>Location</h4>
+                <p>Kiwatule Road, opposite Wazalendo SACCO.</p>
+            </div>
+
+            <div class="contact-item">
+                <h4>Our Services</h4>
+                <p>Coffee, breakfast, lunch, dinner, events and car wash.</p>
+            </div>
+
+            <div class="contact-buttons">
+
+                <a href="tel:+256753643576"
+                   class="contact-btn call-btn">
+                    Call Us
+                </a>
+
+                <a href="https://wa.me/256753643576"
+                   target="_blank"
+                   class="contact-btn whatsapp-btn">
+                    WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <h3>Visit Fish Point</h3>
+
+            <div class="contact-item">
+                <h4>Find Us</h4>
+                <p>
+                    We are located along Kiwatule Road,
+                    opposite Wazalendo SACCO.
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h4>Plan Your Visit</h4>
+                <p>
+                    Whether you are coming for a meal,
+                    coffee or an event, we look forward
+                    to welcoming you.
+                </p>
+            </div>
+
+            <div class="contact-buttons">
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Fish+Point+Cafe+Kiwatule+Road+Kampala"
+                   target="_blank"
+                   class="contact-btn map-btn">
+                    Get Directions
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="location-section">
+
+    <h2>Find Your Way to Fish Point</h2>
+
+    <p>
+        Visit us at Kiwatule Road, opposite Wazalendo SACCO.
+    </p>
+
+    <a href="https://www.google.com/maps/search/?api=1&query=Fish+Point+Cafe+Kiwatule+Road+Kampala"
+       target="_blank">
+        Open Google Maps
+    </a>
+
+</section>
+
+
+<section class="contact-cta">
+
+    <h2>We Are Ready to Welcome You</h2>
+
+    <p>
+        Have a question or planning a visit?
+        Contact us today.
+    </p>
+
+    <a href="reservations.html">Make a Reservation</a>
+
+</section>
+
+
+<footer>
+
+    <p><strong>Fish Point Café & Lounge</strong></p>
+
+    <p>Coffee | Breakfast | Lunch | Dinner</p>
+
+    <p>Kiwatule Road, Opposite Wazalendo SACCO</p>
+
+    <p>Call us: 0753 643 576</p>
+
+    <p>&copy; 2026 Fish Point Café & Lounge. All Rights Reserved.</p>
+
+</footer>
+
+
+<a class="whatsapp-float"
+   href="https://wa.me/256753643576"
+   target="_blank">
+    WhatsApp Us
+</a>
+
+
+<script>
+
+    function toggleMenu() {
+        document.getElementById("navigation").classList.toggle("show");
+    }
+
+</script>
+
+</body>
+</html>
